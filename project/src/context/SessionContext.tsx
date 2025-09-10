@@ -58,7 +58,7 @@ interface SessionContextType {
   /** Funciones de conveniencia para operaciones comunes */
   actions: {
     /** Crea una nueva sesión con el usuario como líder */
-    createSession: (sessionName: string, userName: string) => void;
+    createSession: (userName: string) => void;
     /** Se une a una sesión existente */
     joinSession: (sessionId: string, userName: string) => Promise<boolean>;
     /** Establece una nueva sesión y usuario */
@@ -417,8 +417,7 @@ export function SessionProvider({ children }: SessionProviderProps) {
         hasUploadedPhotos: false,
         hasVotedRound1: false,
         hasVotedRound2: false,
-        ultraLikesRemaining: 3,
-        hasVoted: false
+        ultraLikesRemaining: 3
       };
 
       const newSession: SessionData = {
@@ -462,8 +461,7 @@ export function SessionProvider({ children }: SessionProviderProps) {
         hasUploadedPhotos: false,
         hasVotedRound1: false,
         hasVotedRound2: false,
-        ultraLikesRemaining: 3,
-        hasVoted: false
+        ultraLikesRemaining: 3
       };
 
       const updatedSession = {
